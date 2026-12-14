@@ -1,0 +1,72 @@
+vim.g.mapleader = " "
+vim.g.maplocalleader = " "
+
+local opts = { noremap = true, silent = true }
+
+-- disable trackpad scrolling
+vim.keymap.set({ "n", "v", "i" }, "<Up>", "<Nop>")
+vim.keymap.set({ "n", "v", "i" }, "<Down>", "<Nop>")
+
+-- disable popups
+vim.keymap.set("n", "q:", "<nop>")
+vim.keymap.set("n", "q/", "<nop>")
+vim.keymap.set("n", "q?", "<nop>")
+
+-- Swap Ctrl+I and Ctrl+O behaviors
+vim.keymap.set("n", "<C-i>", "<C-o>", { noremap = true, silent = true })
+vim.keymap.set("n", "<C-o>", "<C-i>", { noremap = true, silent = true })
+
+-- delete/change without yanking
+vim.keymap.set({ "n", "v" }, "d", '"_d', { desc = "Delete without yanking" })
+vim.keymap.set({ "n", "v" }, "D", '"_D', { desc = "Delete to EOL without yanking" })
+vim.keymap.set({ "n", "v" }, "c", '"_c', { desc = "Change without yanking" })
+vim.keymap.set({ "n", "v" }, "C", '"_C', { desc = "Change to EOL without yanking" })
+vim.keymap.set("n", "D", "dd", { desc = "Cut line" })
+vim.keymap.set("v", "p", '"_dP', { desc = "Paste without yanking selection" })
+vim.keymap.set("n", "P", function()
+	local lines = vim.split(vim.fn.getreg("+"), "\n", { plain = true })
+	local row = vim.api.nvim_win_get_cursor(0)[1]
+	vim.api.nvim_buf_set_lines(0, row, row, false, lines)
+end, { desc = "Paste as new line without affecting current" })
+
+-- selection
+vim.keymap.set("n", "<C-a>", "ggVG", { desc = "Select all" })
+
+-- editing
+vim.keymap.set({ "n", "i", "v" }, "<C-s>", "<cmd>w<cr>", { desc = "Save file" })
+-- J/K disabled so an accidental caps lock can't join or move lines
+vim.keymap.set({ "n", "v" }, "J", "<Nop>")
+vim.keymap.set("v", "K", "<Nop>")
+vim.keymap.set("i", "<C-c>", "<Esc>")
+vim.keymap.set("v", "<", "<gv", opts)
+vim.keymap.set("v", ">", ">gv", opts)
+
+-- navigation
+vim.keymap.set("n", "<C-d>", "<C-d>zz", { desc = "Scroll down centered" })
+vim.keymap.set("n", "<C-u>", "<C-u>zz", { desc = "Scroll up centered" })
+vim.keymap.set("n", "n", "nzzzv")
+vim.keymap.set("n", "N", "Nzzzv")
+vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
+vim.keymap.set("n", "<C-c>", ":nohl<CR>", { silent = true })
+vim.keymap.set("n", "Q", "<nop>")
+vim.keymap.set("n", "<C-f>", "<cmd>silent !tmux neww tmux-sessionizer<CR>")
+
+-- misc
+vim.keymap.set(
+	"n",
+	"<leader>r",
+	[[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]],
+	{ desc = "Replace word globally" }
+)
+vim.keymap.set("n", "<leader>fp", function()
+	local filePath = vim.fn.expand("%:~")
+	vim.fn.setreg("+", filePath)
+	print("File path copied: " .. filePath)
+end, { desc = "Copy file path" })
+vim.keymap.set("n", "<leader>lx", function()
+	isLspDiagnosticsVisible = not isLspDiagnosticsVisible
+	vim.diagnostic.config({
+		virtual_text = isLspDiagnosticsVisible,
+		underline = isLspDiagnosticsVisible,
+	})
+end, { desc = "Toggle LSP diagnostics" })
