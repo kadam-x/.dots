@@ -17,9 +17,9 @@ static const int statuspad          = 8;        /* px on each side of a status m
 static const int sepwidth           = 2;        /* px width of the line between status modules */
 static const char *fonts[]          = { "JetBrainsMono Nerd Font:pixelsize=20" };
 
-static const char col_bg[]     = "#1F2024";
+static const char col_bg[]     = "#000000";
 static const char col_fg[]     = "#bcbdc8";
-static const char col_accent[] = "#484C58"; /* same as rofi's selection */
+static const char col_accent[] = "#323437"; /* same as rofi's selection */
 static const char col_border[] = "#1c1c24";
 static const char col_sep[]    = "#78797d";
 static const char *colors[][3]      = {
