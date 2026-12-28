@@ -3,7 +3,7 @@ return {
     event = "VeryLazy",
     dependencies = { "nvim-tree/nvim-web-devicons" },
     config = function()
-        local flat = { a = { fg = "#dadada" }, b = { fg = "#dadada" }, c = { fg = "#dadada" } }
+        local flat = { a = { fg = "#c0caf5" }, b = { fg = "#c0caf5" }, c = { fg = "#c0caf5" } }
 
         require("lualine").setup({
             options = {

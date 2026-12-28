@@ -57,32 +57,20 @@ return {
             },
             dashboard = {
                 enabled = true,
-                -- keys are the same leader maps as everywhere else, shown as [leader + ff]
+                -- keys are the same leader maps as everywhere else, shown as leader + ff
                 formats = {
                     key = function(item)
-                        return { { "[", hl = "special" }, { (item.key:gsub("<leader>", "leader + ")), hl = "key" }, { "]", hl = "special" } }
+                        return { { (item.key:gsub("<leader>", "leader + ")), hl = "key" } }
                     end,
                 },
                 preset = {
                     header = [[
-            █                                                █            
-             █    █                                         █   █         
-             ██    █                                  █    █   █          
-          █  █      █                █       █   █   █     █  █           
-           █ █    ██  █     █   █    █       █      █      ███            
-           ████   █    █████  █████   █     █    █  ██     ████           
-            ██ █  ██  ██     █     █  █     █   ██  ███   █ ██            
-            ██  █ ██  █████  █     █  ██   ██    █  ██ █ █  ██            
-            ██   ███  ██     █     █  ███ ███    █  ██ ███  ██            
-            ██    ██  ██   █ ██   ██   █████    ██  ██  █   ███           
-            ██     █  █████    ███      ███    ██  ████     ███           
-           ███     █    █  █  █          █    █     █       ███           
-          ██ ██     ██   █     █          █        █       ██  ██         
-         █     █     █                     █      █       █     █         
-        █       █     █                          █       █       █        
-         █       █                                      █         █       
-          █                                            █         █        
-                ]],
+███╗   ██╗███████╗ ██████╗ ██╗   ██╗██╗███╗   ███╗
+████╗  ██║██╔════╝██╔═══██╗██║   ██║██║████╗ ████║
+██╔██╗ ██║█████╗  ██║   ██║██║   ██║██║██╔████╔██║
+██║╚██╗██║██╔══╝  ██║   ██║╚██╗ ██╔╝██║██║╚██╔╝██║
+██║ ╚████║███████╗╚██████╔╝ ╚████╔╝ ██║██║ ╚═╝ ██║
+╚═╝  ╚═══╝╚══════╝ ╚═════╝   ╚═══╝  ╚═╝╚═╝     ╚═╝]],
                     keys = {
                         {
                             icon = " ",
