@@ -1,16 +1,14 @@
 return {
-  "folke/tokyonight.nvim",
+  "metalelf0/black-metal-theme-neovim",
   lazy = false,
   priority = 1000,
   config = function()
-    require("tokyonight").setup({
-      style = "night",
+    require("black-metal").setup({
+      theme = "emperor",
       transparent = true,
-      styles = {
-        sidebars = "transparent",
-        floats = "transparent",
-      },
+      trve = true, -- dark variants
     })
-    vim.cmd.colorscheme("tokyonight-night")
+    require("black-metal").load()
+    vim.api.nvim_exec_autocmds("ColorScheme", { pattern = "emperor" })
   end,
 }
