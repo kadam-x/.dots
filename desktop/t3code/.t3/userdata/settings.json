@@ -1,0 +1,53 @@
+{
+  "favorites": [
+    {
+      "provider": "antigravity",
+      "model": "gemini-4-neon"
+    },
+    {
+      "provider": "antigravity",
+      "model": "gemini-pro-orchestrator"
+    },
+    {
+      "provider": "antigravity",
+      "model": "gemini-4-hydrogen"
+    },
+    {
+      "provider": "antigravity",
+      "model": "gemini-pro-orchestrator-neon"
+    }
+  ],
+  "defaultAutoPull": true,
+  "projectSettingsFolded": true,
+  "providerDisplayNamesMigrated": true,
+  "githubStarPromptDismissed": true,
+  "idleCompaction": "onReturn",
+  "autoResumeLimitedThreads": true,
+  "snoozePresets": [],
+  "threadGroupsEnabled": true,
+  "addProjectBaseDirectory": "~/projects",
+  "removeAgentCreditsOnMerge": true,
+  "pullRequestMergeMethod": "rebase",
+  "providerInstances": {
+    "codex": {
+      "driver": "codex",
+      "enabled": false,
+      "config": {
+        "binaryPath": "codex",
+        "homePath": "",
+        "shadowHomePath": "",
+        "launchArgs": "",
+        "customModels": []
+      }
+    },
+    "antigravity": {
+      "driver": "antigravity",
+      "displayName": "Antigravity",
+      "enabled": true
+    },
+    "claudeAgent": {
+      "driver": "claudeAgent",
+      "enabled": false
+    }
+  }
+}

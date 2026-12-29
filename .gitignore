@@ -10,6 +10,14 @@
 **/.local/state/
 **/.cache/
 
+# T3 Code: allowlist only non-sensitive config files; ignore all runtime state & secrets
+desktop/t3code/.t3/*
+!desktop/t3code/.t3/userdata/
+desktop/t3code/.t3/userdata/*
+!desktop/t3code/.t3/userdata/settings.json
+!desktop/t3code/.t3/userdata/client-settings.json
+!desktop/t3code/.t3/userdata/keybindings.json
+
 # OS / Editor temporary files
 *.swp
 *.swo

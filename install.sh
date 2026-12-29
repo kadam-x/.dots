@@ -14,9 +14,10 @@ TARGET="$HOME"
 
 command -v stow >/dev/null || { echo "error: GNU stow is not installed" >&2; exit 1; }
 
-# Packages that share a target dir across cli/ and desktop/ must not be folded
-# into a single directory symlink, or the second one can't be stowed.
-NO_FOLD=(scripts)
+# Packages that must not be folded into a single directory symlink:
+# - scripts: shares ~/.local/bin/scripts across cli/ and desktop/
+# - t3code: shares ~/.t3/userdata with runtime state, DBs, and auth secrets
+NO_FOLD=(scripts t3code)
 
 packages() { # list package dirs (incl. dot-named ones) in a group
   find "$DOTFILES/$1" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort
@@ -64,7 +65,7 @@ prune_stale() { # drop dangling symlinks into this repo (configs that were remov
     [[ $(readlink "$link") == *"${DOTFILES##*/}"/* ]] || continue
     rm "$link"
     echo "    removed dangling link ${link/#$TARGET/\~}"
-  done < <(find "$TARGET" -maxdepth 1 -xtype l; find "$TARGET/.config" "$TARGET/.local/bin" -maxdepth 3 -xtype l 2>/dev/null)
+  done < <(find "$TARGET" -maxdepth 1 -xtype l; find "$TARGET/.config" "$TARGET/.local/bin" "$TARGET/.t3/userdata" -maxdepth 3 -xtype l 2>/dev/null)
 }
 
 build_dwm() { # dwm lives in suckless/dwm (not stowed), installed to ~/.local/bin, no root needed
